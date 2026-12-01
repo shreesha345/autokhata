@@ -5,8 +5,9 @@ export function LogoMark({ className = "size-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
       <path d={LOGO.tile} fill={LOGO.blue} />
-      <path d={LOGO.bubble} fill="#fff" />
-      <path d={LOGO.cross} fill={LOGO.blue} />
+      <path d={LOGO.page} fill="#fff" />
+      <path d={LOGO.fold} fill={LOGO.foldColor} />
+      <path d={LOGO.mark} fill={LOGO.blue} />
     </svg>
   );
 }

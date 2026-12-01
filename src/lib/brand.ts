@@ -1,5 +1,5 @@
 // White-label settings. Server-only: pass values to client components as props.
-export const appName = () => process.env.APP_NAME || "OrderMitra";
+export const appName = () => process.env.APP_NAME || "AutoKhata";
 export const storeName = () => process.env.STORE_NAME || "Sri Ram Medicals";
 export const storeGstin = () => process.env.STORE_GSTIN ?? "29ABCDE1234F1ZW";
 

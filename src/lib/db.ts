@@ -2,7 +2,7 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 
-const globalForDb = globalThis as unknown as { intovaDb?: DatabaseSync; intovaDbVersion?: number };
+const globalForDb = globalThis as unknown as { appDb?: DatabaseSync; appDbVersion?: number };
 
 const SEED_ITEMS: [string, string, string, number, number, number, number][] = [
   // name, aliases, unit, price, stock, min_stock, rx
@@ -200,16 +200,16 @@ function init(db: DatabaseSync) {
 const SCHEMA_VERSION = 12;
 
 export function db(): DatabaseSync {
-  if (!globalForDb.intovaDb) {
+  if (!globalForDb.appDb) {
     const dir = path.join(process.cwd(), "data");
     mkdirSync(dir, { recursive: true });
-    globalForDb.intovaDb = new DatabaseSync(path.join(dir, "intova.db"));
+    globalForDb.appDb = new DatabaseSync(path.join(dir, "autokhata.db"));
   }
-  if (globalForDb.intovaDbVersion !== SCHEMA_VERSION) {
-    init(globalForDb.intovaDb);
-    globalForDb.intovaDbVersion = SCHEMA_VERSION;
+  if (globalForDb.appDbVersion !== SCHEMA_VERSION) {
+    init(globalForDb.appDb);
+    globalForDb.appDbVersion = SCHEMA_VERSION;
   }
-  return globalForDb.intovaDb;
+  return globalForDb.appDb;
 }
 
 export function tx<T>(fn: () => T): T {

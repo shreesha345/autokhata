@@ -39,7 +39,7 @@ const UNDO_FOR = 24 * 3_600_000;
 let ro: DatabaseSync | undefined;
 function readOnly() {
   db(); // makes sure the file and tables exist
-  ro ??= new DatabaseSync(path.join(process.cwd(), "data", "intova.db"), { readOnly: true });
+  ro ??= new DatabaseSync(path.join(process.cwd(), "data", "autokhata.db"), { readOnly: true });
   return ro;
 }
 

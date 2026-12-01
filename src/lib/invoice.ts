@@ -69,8 +69,9 @@ export async function buildInvoice(orderId: number): Promise<Uint8Array | null> 
   const header = (first: boolean) => {
     y = 808;
     page.drawSvgPath(LOGO.tile, { x: L, y: y + 12, scale: 0.85, color: blue });
-    page.drawSvgPath(LOGO.bubble, { x: L, y: y + 12, scale: 0.85, color: rgb(1, 1, 1) });
-    page.drawSvgPath(LOGO.cross, { x: L, y: y + 12, scale: 0.85, color: blue });
+    page.drawSvgPath(LOGO.page, { x: L, y: y + 12, scale: 0.85, color: rgb(1, 1, 1) });
+    page.drawSvgPath(LOGO.fold, { x: L, y: y + 12, scale: 0.85, color: rgb(0.663, 0.769, 1) });
+    page.drawSvgPath(LOGO.mark, { x: L, y: y + 12, scale: 0.85, color: blue });
     text(s.name, L + 36, y - 2, 15, bold);
     right("TAX INVOICE", R, y, 13, bold, blue);
     right("Original for recipient", R, y - 12, 7, font, muted);
