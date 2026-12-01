@@ -21,7 +21,7 @@ export function proxy(req: NextRequest) {
     return new NextResponse("Password needed", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Dashboard", charset="UTF-8"' } });
   }
   return new NextResponse(
-    "This dashboard only opens on the computer it runs on. To open it from another device or through a tunnel, set DASHBOARD_PASSWORD in .env and restart.",
+    "This dashboard only opens on the computer it runs on. To open it from another device or through a tunnel, set DASHBOARD_PASSWORD (or DASHBOARD_OPEN=1 for no sign-in) in .env and restart.",
     { status: 403, headers: { "Content-Type": "text/plain; charset=utf-8" } },
   );
 }

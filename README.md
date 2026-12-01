@@ -99,6 +99,7 @@ npm run dev             # http://localhost:3000
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Razorpay. Use `rzp_test_` keys first |
 | `STORE_NAME`, `STORE_ADDRESS`, `STORE_DRUG_LICENCE`, `STORE_GSTIN` | The seller, printed on invoices |
 | `DASHBOARD_PASSWORD` | Needed to open the dashboard from another device |
+| `DASHBOARD_OPEN` | `1` opens the dashboard with no sign-in from anywhere (demos only) |
 
 Every other setting is explained in [`.env.example`](.env.example). Data is stored in `data/autokhata.db` (SQLite, not committed).
 

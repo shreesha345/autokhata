@@ -8,6 +8,9 @@ const hash = (s: string) => createHash("sha256").update(s).digest();
 
 export const dashboardPassword = () => process.env.DASHBOARD_PASSWORD?.trim() || "";
 
+/** DASHBOARD_OPEN=1: no sign-in at all, from anywhere (demos on a tunnel). Anyone with the address can use it. */
+export const dashboardOpen = () => process.env.DASHBOARD_OPEN?.trim() === "1";
+
 /** True when the Authorization header carries the dashboard password. */
 export function passwordOk(authorization: string | null) {
   const want = dashboardPassword();
@@ -32,5 +35,6 @@ export function isLocal(headers: Headers) {
 
 /** Whether this request may use the dashboard. */
 export function allowed(headers: Headers) {
+  if (dashboardOpen()) return true;
   return dashboardPassword() ? passwordOk(headers.get("authorization")) : isLocal(headers);
 }
